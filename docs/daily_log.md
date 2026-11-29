@@ -419,3 +419,20 @@ uv run dvt run --select quiz_tracks
 Nästa steg:
 - testa prompt-version i logfire och testa om det blir någon skillnad när vi kör playground/main.py
 - när vi är nöjd - evals och llm judge! woopwoop
+
+### 29/11 - Prompttest av två versioner, fix för öppna frågor
+
+#### Medverkande: Rickard
+
+#### Beskrivning:
+- Fix i frontend/app.py: appen kraschade när agenten gav en öppen fråga (options = null när artist och låt båda har popularity > 90, Lisas ändring 27/11).
+
+- Prompttest via API:t: samma 10 låtar (seed=1, inga filter) och samma kod, två promptversioner. Det enda som skilde var stycket "Your job is…".
+  - v2 ("a fan of the artist would enjoy and have a fair chance to answer…"): 10/10 korrekta, 7/10 rimlig svårighet
+  - v3 ("fun and surprising"): 10/10 korrekta, 2/10 rimlig svårighet
+
+#### Information:
+- frontend/app.py
+
+#### Todo:
+- Eventuellt lägga till i nästa promptversion: "Every claim in the question must be stated in the source"
