@@ -77,8 +77,9 @@ def display_quiz():
                 # Follow up question
                 st.markdown(f"##### Följdfråga: ")
                 st.markdown(followup["question"])
-                for op in followup["options"]:
-                    st.markdown(f"- {op}")
+                if followup["options"]:
+                    for op in followup["options"]:
+                        st.markdown(f"- {op}")
                 with st.expander("Show correct answer"):
                     st.write(followup["correct_answer"])
 
