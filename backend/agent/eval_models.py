@@ -6,6 +6,12 @@ from dataclasses import dataclass
 from deps import FollowUps, MusicData
 
 
+@dataclass
+class MusicAgentInput:
+    prompt: str
+    client: MusicData
+
+
 # Dataclass for options for the followup questions.
 # Checks that if artist popularity and song popularity is over 90
 # Give 3 options if its NOT over.
@@ -54,3 +60,6 @@ class NoNames(Evaluator):
                 return False
 
         return True
+
+
+# Check for swedish followup
