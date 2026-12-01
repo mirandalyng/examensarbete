@@ -20,11 +20,11 @@ uv sync
 [Dataset](https://www.kaggle.com/datasets/maharshipandya/-spotify-tracks-dataset)
 
 #### Step 3 - run necessary files
-1. fetches data from raw and loads it in to duckdb in parquet format
+1. fetches data from raw and loads it in to duckdb
 
 ```bash
-cd dlt
-uv run load_data.py
+# run from the project root
+uv run python dlt/load_data.py
 ```
 
 2. dbt - transforms the data 
@@ -34,6 +34,7 @@ Before you can run dbt you need to:
 ```bash 
 cd dbt
 uv run dbt deps # to install dependencies/packages
+uv run dbt seed # loads genre_mapping, needed before dbt run
 uv run dbt run 
 # use uv run dbt run --select <filename> to run one file at a time
 ```
