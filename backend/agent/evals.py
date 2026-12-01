@@ -1,38 +1,43 @@
-from agent import music_agent, MusicData
-from pydantic_evals.evaluators import LLMJudge, Evaluator, MaxDuration, MaxModelRequests, EvaluatorContext
-from pydantic_evals import Dataset, Case    
-from dataclasses import dataclass
-from model import nvidia_model
-from deps import FollowUps
+
+from pydantic_evals.evaluators import MaxDuration, MaxModelRequests
 import asyncio
+from backend.agent.agent import music_agent
+from pydantic_evals import Dataset
+from backend.agent.eval_models import FallBack, NoNames, OptionsRule, MusicAgentInput
+from backend.agent.cases import cases
+from backend.agent.deps import FollowUps
+from backend.agent.llm_judges import judges
 
-model = nvidia_model("nvidia/nemotron-3.5-super-vl-120b-a12b")
 
-@dataclass
-class RAGInput:
-    prompt: str
-    client: FollowUps
-
+# EVALUATORS
 dataset = Dataset(
-    name='language_evaluation',
-    cases=[
-        Case(
-            inputs=RAGInput(
-                prompt='?',
-                client='France is a country in Europe. Its capital is Paris.',
-            ),
-        ),
-    ],
+    name="follow_ups_rules",
+    # cases is imported from cases.py
+    cases=cases,
     evaluators=[
-        LLMJudge(
-            rubric='Response answers the prompt= using only information from the provided client=',
-            include_input=True,
-            assertion={'evaluation_name': 'grounded', 'include_reason': True},
-        ),
-        LLMJudge(
-            rubric='Response cites specific quotes or facts from the client=',
-            include_input=True,
-            assertion={'evaluation_name': 'uses_citations', 'include_reason': True},
-        ),
+        # Code based evaluators
+        OptionsRule(),
+        NoNames(),
+        FallBack(),
+        # LLM Judges from llm_judges.py
+        *judges,
+        # Built in evaluators
+        MaxDuration(60),
+        MaxModelRequests(3),
+
     ],
 )
+
+
+async def run_agent(inp: MusicAgentInput) -> FollowUps:
+    result = await music_agent.run(inp.prompt, deps=inp.client)
+    return result.output
+
+
+async def main():
+    report = await dataset.evaluate(run_agent)
+    report.print()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
