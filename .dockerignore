@@ -1,0 +1,34 @@
+# Versionshantering
+.git
+.gitignore
+
+# Miljöer och hemligheter
+.venv
+**/.venv
+.env
+.logfire
+**/.logfire
+
+# Cache
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+
+# Experiment och utveckling (behövs inte i imagen)
+backend/playground
+**/*.ipynb
+**/ingestion.py
+**/pdfs_to_text.py
+
+# Delar av projektet som inte körs i containern
+data
+dbt
+dlt
+eda
+docs
+Not_needed
+dockerfiles
+
+# Behåll bara warehouse-filen från duckdb/
+duckdb/*
+!duckdb/warehouse.duckdb

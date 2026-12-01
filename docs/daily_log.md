@@ -436,3 +436,40 @@ Nästa steg:
 
 #### Todo:
 - Eventuellt lägga till i nästa promptversion: "Every claim in the question must be stated in the source"
+
+---
+
+### 1/12 - Docker
+
+#### Medverkande: Lisa 
+
+#### Beskrivning: 
+- uppdaterat uv lock och pyproject.toml i roten och lagt till pyproject.toml i frontend och backend (för dockerfiles)
+- skapat dockerfiles för frontend och backend 
+- docker-compose.yaml fil
+- lagt till .dockerignore
+- lade till 'API_URL = os.getenv("API_URL", "http://localhost:8000")' i app.py
+
+#### Information: - vilken fil du jobbat i - var finns ytterligare information - ex mapp/fil
+- backend/pyproject.toml
+- frontend/pyproject.toml
+- pyproject.toml + uv-lock
+- frontend/app.py
+- dockerfiles/frontend, backend.dockerfile
+- docker-compose.yaml
+- .dockerignore
+
+#### Todo: 
+- för att få uppdaterade pyproject.toml och uv-lock:
+```bash
+uv sync --all-packages
+```
+- för att bygga images och starta container:
+```bash
+docker compose up -d --build 
+```
+NOTE: om du får upp Ragbit i frontend kör först:
+```bash
+docker compose down
+```
+
