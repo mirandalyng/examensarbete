@@ -1,0 +1,25 @@
+services:
+  backend:
+    container_name: backend
+    build:
+      context: . # this folder
+      dockerfile: dockerfiles/backend.dockerfile
+    ports:
+      - "8000:8000"
+    # injects variables from .env into the container that we spin up
+    env_file:
+      - .env  # .env in container - not in image
+    image: backend:v1
+ 
+  frontend:
+    container_name: frontend
+    build:
+      context: . 
+      dockerfile: dockerfiles/frontend.dockerfile
+    ports:
+      - "8501:8501"
+    depends_on:
+      - backend
+    environment:
+      - API_URL=http://backend:8000 
+    image: frontend:v1
