@@ -72,3 +72,13 @@ class NoNames(Evaluator):
 
 @dataclass
 class FallBack(Evaluator):
+    """use_fallback is True if and only if source_title is metadata"""
+
+    def evaluate(self, ctx: EvaluatorContext[MusicAgentInput, FollowUps]) -> bool:
+        fallback = ctx.output.used_fallback
+        source_title = ctx.output.source_title
+
+        if fallback:
+            return source_title == "metadata"
+
+        return source_title != "metadata"
