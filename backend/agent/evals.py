@@ -8,6 +8,7 @@ from pydantic_evals.evaluators import (
 )
 from pydantic_evals import Dataset, Case
 from dataclasses import dataclass
+from backend.agent.eval_models import NoNames, OptionsRule
 from model import nvidia_model
 from deps import FollowUps, MusicData
 import asyncio
@@ -17,31 +18,13 @@ import asyncio
 model = nvidia_model("nvidia/nemotron-3.5-super-vl-120b-a12b")
 
 
-# Dataclass for options for the followup questions.
-# Checks that if artist popularity and song popularity is over 90
-# Give 3 options if its NOT over.
-@dataclass
-class OptionsRule(Evaluator):
-    """Inga options om båda populariteterna är över 90. Annars exakt 3 svars    alternativ."""
-
-# input : MusicData
-# output: FollowUps
-    def evaluate(self, ctx: EvaluatorContext[MusicData, FollowUps]) -> bool:
-        song = ctx.inputs
-        options = ctx.output.options  # options in FollowUps
-
-        is_famous = song.artist_popularity > 90 and song.track_popularity > 90
-
-        if is_famous:
-            return options is None
-        return options is not None and len(options) == 3
-
-
 # EVALUATORS
+# Cases with no LLM Judge needed
 dataset = Dataset(
     name="options_rule_test",
     cases=[
         Case(
+            # Case for 0 options
             name="famous_song_no_options",
             inputs=MusicData(
                 spotify_url="https://open.spotify.com/track/test1",
@@ -58,8 +41,8 @@ dataset = Dataset(
 
             ),
         ),
-
         Case(
+            # Case for 3 options
             name="three_options_song",
             inputs=MusicData(
                 spotify_url="https://open.spotify.com/track/test2",
@@ -75,7 +58,8 @@ dataset = Dataset(
                 track_popularity=80,
             ),
         ),
-    ]
+    ],
+    evaluators=[OptionsRule(), NoNames(), MaxDuration(60)],
 )
 
 

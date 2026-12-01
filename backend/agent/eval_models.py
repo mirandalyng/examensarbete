@@ -1,0 +1,57 @@
+from pydantic_evals.evaluators import (
+    Evaluator,
+    EvaluatorContext,
+)
+from dataclasses import dataclass
+
+from deps import FollowUps, MusicData
+
+
+# Dataclass for options for the followup questions.
+# Checks that if artist popularity and song popularity is over 90
+# Give 3 options if its NOT over.
+@dataclass
+class OptionsRule(Evaluator):
+    """Both popularity > 90 = No options. Otherwise exactly 3 options."""
+
+# input : MusicData
+# output: FollowUps
+    def evaluate(self, ctx: EvaluatorContext[MusicData, FollowUps]) -> bool:
+        song = ctx.inputs
+        options = ctx.output.options  # options in FollowUps
+
+        is_famous = song.artist_popularity > 90 and song.track_popularity > 90
+
+        if is_famous:
+            return options is None
+        return options is not None and len(options) == 3
+
+
+# Dataclass to check no names (song or artist) is named
+@dataclass
+class NoNames(Evaluator):
+    """Neither artist name or song title can be names in qustion, follow up question or answer. """
+
+    def evaluate(self, ctx: EvaluatorContext[MusicData, FollowUps]) -> bool:
+        song = ctx.inputs
+        output = ctx.output
+
+        # forbidden names to mention
+        names = [song.title_normalized, song.track_name,
+                 song.primary_artist, *song.artist_list]
+
+        # Convert all the outputs to lowercase
+        text = output.correct_answer + " " + output.question
+
+        if output.options is not None:
+            text = text + " " + " ".join(output.options)
+
+        text = text.lower()
+
+        for name in names:
+            name = name.lower()
+
+            if name in text:
+                return False
+
+        return True
