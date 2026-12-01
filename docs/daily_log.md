@@ -497,3 +497,30 @@ docker compose down
 - Alla: kör uv run dbt run efter pull, annars saknas artist_position
 
 ---
+
+### 1/12 - Evals/LLMJudge för music_agent
+
+#### Medverkande: Miranda
+
+#### Beskrivning:
+- skapat `MusicAgentInput` samt kod-evaluators (`OptionsRule`, `NoNames` och `FallBack`) i `eval_models.py`
+- skapat LLM-judges (`grounded`, `light_tone`, `right_article`, `distractors` och `language_swe`) till `llm_judges.py` och valt en LLM-judge (`include_input=False`) för språkkontroll på svenska i stället för en språkdetektor i kod
+- uppdaterat `evals.py` med `FallBack()` och `*judges` i datasetets `evaluators`-lista
+- satt upp grundläggande testfall i `cases.py` (`famous_song_no_options`, `three_options_song`, `prompt_injection`)
+
+#### Information: - vilken fil du jobbat i - var finns ytterligare information - ex mapp/fil
+- `backend/agent/eval_models.py`
+- `backend/agent/llm_judges.py`
+- `backend/agent/evals.py`
+- `backend/agent/cases.py`
+
+#### Todo:
+**För att köra testen gör:** 
+**Allt kommer då att synas i terminalen**
+
+```bash
+uv run python -m backend.agent.evals
+```
+**Vill du se det i logfire**
+- Öppna trace i logfire
+- Öppna evals inne i trace och för att se hur alla evals har gått
