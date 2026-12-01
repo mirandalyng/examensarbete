@@ -16,6 +16,13 @@ resolution-markers = [
     "python_full_version < '3.14' and platform_python_implementation == 'PyPy' and sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 
+[manifest]
+members = [
+    "backend",
+    "examensarbete",
+    "frontend",
+]
+
 [[package]]
 name = "agate"
 version = "1.9.1"
@@ -168,6 +175,33 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/7d/b2/51899539b6ceeeb420d40ed3cd4b7a40519404f9baf3d4ac99dc413a834b/babel-2.18.0.tar.gz", hash = "sha256:b80b99a14bd085fcacfa15c9165f651fbb3406e66cc603abf11c5750937c992d", size = 9959554, upload-time = "2026-02-01T12:30:56.078Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/77/f5/21d2de20e8b8b0408f0681956ca2c69f1320a3848ac50e6e7f39c6159675/babel-2.18.0-py3-none-any.whl", hash = "sha256:e2b422b277c2b9a9630c1d7903c2a00d0830c409c59ac8cae9081c92f1aeba35", size = 10196845, upload-time = "2026-02-01T12:30:53.445Z" },
+]
+
+[[package]]
+name = "backend"
+version = "0.1.0"
+source = { virtual = "backend" }
+dependencies = [
+    { name = "duckdb" },
+    { name = "fastapi" },
+    { name = "httpx" },
+    { name = "logfire", extra = ["system-metrics", "variables"] },
+    { name = "pandas" },
+    { name = "pydantic-ai" },
+    { name = "python-dotenv" },
+    { name = "uvicorn" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "duckdb", specifier = "==1.4.1" },
+    { name = "fastapi", specifier = ">=0.162.0" },
+    { name = "httpx", specifier = ">=0.28.0" },
+    { name = "logfire", extras = ["system-metrics", "variables"], specifier = ">=5.4.0" },
+    { name = "pandas", specifier = ">=3.0.6" },
+    { name = "pydantic-ai", specifier = ">=2.65.0" },
+    { name = "python-dotenv", specifier = ">=1.2.4" },
+    { name = "uvicorn", specifier = ">=0.54.0" },
 ]
 
 [[package]]
@@ -995,20 +1029,13 @@ dependencies = [
     { name = "dlt", extra = ["duckdb", "parquet"] },
     { name = "dotenv" },
     { name = "duckdb" },
-    { name = "fastapi" },
     { name = "ipykernel" },
     { name = "lancedb" },
-    { name = "logfire", extra = ["system-metrics", "variables"] },
     { name = "matplotlib" },
-    { name = "pandas" },
     { name = "pyarrow" },
     { name = "pydantic" },
-    { name = "pydantic-ai" },
     { name = "python-dotenv" },
-    { name = "requests" },
     { name = "sentence-transformers" },
-    { name = "streamlit" },
-    { name = "uvicorn" },
 ]
 
 [package.metadata]
@@ -1018,20 +1045,13 @@ requires-dist = [
     { name = "dlt", extras = ["duckdb", "parquet"], specifier = ">=1.31.0" },
     { name = "dotenv", specifier = ">=0.9.9" },
     { name = "duckdb", specifier = "==1.4.1" },
-    { name = "fastapi", specifier = ">=0.162.0" },
     { name = "ipykernel", specifier = ">=7.4.0" },
     { name = "lancedb", specifier = ">=0.40.0" },
-    { name = "logfire", extras = ["system-metrics", "variables"], specifier = ">=5.4.0" },
     { name = "matplotlib", specifier = ">=3.11.2" },
-    { name = "pandas", specifier = ">=3.0.6" },
     { name = "pyarrow", specifier = ">=26.0.0" },
     { name = "pydantic", specifier = ">=2.14.1" },
-    { name = "pydantic-ai", specifier = ">=2.65.0" },
     { name = "python-dotenv", specifier = ">=1.2.4" },
-    { name = "requests", specifier = ">=2.34.2" },
     { name = "sentence-transformers", specifier = ">=6.2.0" },
-    { name = "streamlit", specifier = ">=1.66.1" },
-    { name = "uvicorn", specifier = ">=0.54.0" },
 ]
 
 [[package]]
@@ -1155,6 +1175,21 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/10/37/cdc6b213c9fbabdf36e9169f845e8596b419c7e0cceba48e5594b952d2cf/fonttools-4.66.1-cp315-cp315t-win32.whl", hash = "sha256:c258eba62260beb33c110b03a6912cefa3635239c4ab5615b7225fb6f7b85238", size = 2468614, upload-time = "2026-09-29T16:11:47.363Z" },
     { url = "https://files.pythonhosted.org/packages/fb/35/e2247e7e29e8da213e02691a6ada7a30592c7bc0d1db8d2786ebb9bea138/fonttools-4.66.1-cp315-cp315t-win_amd64.whl", hash = "sha256:5de5d80fbc0e50ff794c244e8fb7afd3eadfe0fa232ba8b162b8c551df22fcb4", size = 2516977, upload-time = "2026-09-29T16:11:49.425Z" },
     { url = "https://files.pythonhosted.org/packages/f6/10/d45b74135d5d642cb3a4fb0a957c1613ef93de4c8548671dfc3a5bf38299/fonttools-4.66.1-py3-none-any.whl", hash = "sha256:7234ae9e28db64273fbbfa72caebd0a97e3bdba6b05064114741b9539ef339d0", size = 1202222, upload-time = "2026-09-29T16:11:51.678Z" },
+]
+
+[[package]]
+name = "frontend"
+version = "0.1.0"
+source = { virtual = "frontend" }
+dependencies = [
+    { name = "requests" },
+    { name = "streamlit" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "requests", specifier = ">=2.34.2" },
+    { name = "streamlit", specifier = ">=1.66.1" },
 ]
 
 [[package]]
