@@ -473,3 +473,27 @@ NOTE: om du får upp Ragbit i frontend kör först:
 docker compose down
 ```
 
+#### Medverkande: Rickard
+
+#### Beskrivning
+- Ny funktion build_message i agent.py: meddelandet till agenten finns på ett ställe och används av både api.py och playground, så att testerna och appen skickar samma sak
+- Fel huvudartist fixat: gästartisten blev primary_artist eftersom martet valde den mest populära (t.ex. 112 feat. Diddy → Diddy)
+  - artist_position i stg_track_artists (ordningen från id_artists, där huvudartisten står först)
+  - quiz_tracks: primary_artist = artisten med lägst position, och artist_list sorteras efter position
+  - Känd begränsning: 45 låtar där huvudartisten saknas i artists.csv
+- schema.yml: rättade modellnamn (stg_artists) och relationships (stg_tracks, stg_artists). Två tester satta till warn (71 låtar utan namn, 26 224 saknade artistkopplingar i rådatan)
+- README: dlt körs från roten, dbt seed tillagd före dbt run
+
+#### Information:
+- backend/agent/agent.py
+- backend/api.py
+- backend/playground/main.py
+- dbt/models/staging/stg_track_artists.sql
+- dbt/models/marts/quiz_tracks.sql
+- dbt/models/schema.yml
+- README.md
+
+#### Todo:
+- Alla: kör uv run dbt run efter pull, annars saknas artist_position
+
+---
