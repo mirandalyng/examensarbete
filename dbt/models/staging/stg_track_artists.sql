@@ -3,15 +3,25 @@ with stg_track_artists as (
     from {{ source('raw', 'tracks') }}
 ),
 
-exploded as (
+artist_lists as (
     select
         id as track_id,
-        unnest(regexp_extract_all(id_artists, '[A-Za-z0-9]{22}')) as artist_id
+        regexp_extract_all(id_artists, '[A-Za-z0-9]{22}') as artist_ids
     from stg_track_artists
     where id is not null
+),
+
+exploded as (
+    select
+        track_id,
+        unnest(artist_ids) as artist_id,
+        generate_subscripts(artist_ids, 1) as artist_position
+    from artist_lists
 )
 
-select distinct
+select
     track_id,
-    artist_id
+    artist_id,
+    min(artist_position) as artist_position
 from exploded
+group by track_id, artist_id

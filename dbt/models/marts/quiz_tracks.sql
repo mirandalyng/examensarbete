@@ -72,10 +72,13 @@ with
             max(t.track_popularity) as track_popularity,
             -- A track can have several artists: combine their names.
             string_agg(distinct ar.artist_name, ', ') as artist_names,
-            -- Name of the most popular artist on the track (for search and display).
-            arg_max(ar.artist_name, ar.artist_popularity) as primary_artist,
+            -- Primary artist = first artist in the track's artist list (not the most popular),
+            -- so a featured artist is never picked as the main artist.
+            -- Known limitation: in ~45 tracks the main artist is missing from artists.csv,
+            -- so the first remaining (featured) artist becomes primary_artist.
+            arg_min(ar.artist_name, ta.artist_position) as primary_artist,
             -- All artist names as a real list (no need to split a string).
-            list(distinct ar.artist_name) as artist_list,
+            list(ar.artist_name order by ta.artist_position) as artist_list,
             -- The most popular artist on the track.
             max(ar.artist_popularity) as artist_popularity,
             -- Main genres from the seed, merged across all artists on the track.
