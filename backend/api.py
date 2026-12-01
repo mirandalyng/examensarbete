@@ -1,6 +1,6 @@
 import asyncio
 
-from agent.agent import music_agent
+from agent.agent import music_agent, build_message
 from agent.deps import MusicData
 from fastapi import FastAPI, HTTPException, Query
 from utils.filter_decades import get_decades
@@ -81,7 +81,7 @@ async def get_tracks(
 @app.post("/generated_quiz")
 async def generate_quiz(tracks: list[MusicData]):
     async def generate_one_track(track: MusicData):
-        result = await music_agent.run(f"Låtdata: {track.model_dump()}", deps=track)
+        result = await music_agent.run(build_message(track), deps=track)
         return result.output.model_dump()
 
     return await asyncio.gather(*(generate_one_track(t) for t in tracks))

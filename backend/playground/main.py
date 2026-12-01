@@ -1,4 +1,4 @@
-from backend.agent.agent import music_agent
+from backend.agent.agent import music_agent, build_message
 from backend.agent.deps import MusicData
 import asyncio
 import logfire
@@ -8,7 +8,6 @@ import logfire
 # logfire.instrument_system_metrics()
 logfire.instrument_pydantic_ai()
 
-PROMPT = "Skapa en följdfråga om vilka som är med i bandet/vem artisten är"
 
 def track(title, artist, year, genres, album, artist_pop, track_pop, artists=None):
     return MusicData(
@@ -43,7 +42,7 @@ async def main():
     for name, deps in TEST_TRACKS.items():
         with logfire.span("playground test: {name}", name=name):
             try:
-                result = await music_agent.run(PROMPT, deps=deps)
+                result = await music_agent.run((build_message(deps)), deps=deps)
                 print(f"\n=== {name} ===\n{result.output.model_dump_json(indent=2)}")
             except Exception as e:
                 print(f"\n=== {name} FEL: {type(e).__name__}: {e}")
