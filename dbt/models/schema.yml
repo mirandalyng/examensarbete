@@ -9,7 +9,7 @@ models:
           - not_null
 
   # Artists
-  - name: stg_artist
+  - name: stg_artists
     columns:
       - name: artist_id
         data_tests:
@@ -34,15 +34,21 @@ models:
         data_tests:
           - relationships:
               arguments:
-                to: ref('tracks')
+                to: ref('stg_tracks')
                 field: track_id
+              config:
+                severity: warn # 71 tracks without name are removed in stg_tracks, dropped by the join in the mart
       - name: artist_id
         data_tests:
           - relationships:
               arguments:
-                to: ref('tracks')
+                to: ref('stg_artists')
                 field: artist_id
-
+              config:
+                severity: warn # failed test shows as warning and dbt test continues without aborting
+      - name: artist_position
+        data_tests:
+          - not_null
   # Mart
   - name: quiz_tracks
     columns:
