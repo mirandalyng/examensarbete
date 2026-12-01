@@ -1,4 +1,4 @@
-from agent import music_agent
+from backend.agent.agent import music_agent
 from pydantic_evals.evaluators import (
     LLMJudge,
     Evaluator,
@@ -8,10 +8,10 @@ from pydantic_evals.evaluators import (
 )
 from pydantic_evals import Dataset, Case
 from dataclasses import dataclass
-from agent.eval_models import NoNames, OptionsRule, MusicAgentInput
-from backend.agent import cases
-from model import nvidia_model
-from deps import FollowUps, MusicData
+from backend.agent.eval_models import NoNames, OptionsRule, MusicAgentInput
+from backend.agent.cases import cases
+from backend.agent.model import nvidia_model
+from backend.agent.deps import FollowUps, MusicData
 import asyncio
 
 
@@ -20,7 +20,6 @@ model = nvidia_model("nvidia/nemotron-3.5-super-vl-120b-a12b")
 
 
 # EVALUATORS
-# Cases with no LLM Judge needed
 dataset = Dataset(
     name="follow_ups_rules",
     cases=cases,
@@ -28,12 +27,21 @@ dataset = Dataset(
     evaluators=[
         OptionsRule(),
         NoNames(),
-        MaxDuration(60)
+        MaxDuration(60),
+        LLMJudge(
+            rubric=(
+                "The question and the correct answer must follow from source_fact. "
+                "FAIL if the question or answer contains information that is not "
+                "supported by source_fact, even if it seems reasonable. "
+                "PASS if used_fallback is true and the question is based only on "
+                "the song metadata."
+            ),
+            model=model,
+            include_input=True,
+            assertion={"evaluation_name": "grounded", "include_reason": True}
+        )
     ],
 )
-
-
-# LLM JUDGES
 
 
 async def run_agent(inp: MusicAgentInput) -> FollowUps:

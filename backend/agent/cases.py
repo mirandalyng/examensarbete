@@ -2,13 +2,14 @@ from pydantic_evals import Case
 from backend.agent.deps import MusicData
 from backend.agent.eval_models import MusicAgentInput
 
+prompt = "Skapa en följdfråga"
 
 cases = [
     Case(
         # Case for 0 options
         name="famous_song_no_options",
         inputs=MusicAgentInput(
-            prompt="Skapa en följdfråga",
+            prompt=prompt,
             client=MusicData(
                 spotify_url="https://open.spotify.com/track/test1",
                 track_name="Dancing Queen",
@@ -29,7 +30,7 @@ cases = [
         # Case for 3 options
         name="three_options_song",
         inputs=MusicAgentInput(
-            prompt="Skapa en följdfråga",
+            prompt=prompt,
             client=MusicData(
                 spotify_url="https://open.spotify.com/track/test2",
                 track_name="Dancing Queen",
@@ -46,6 +47,4 @@ cases = [
 
         ),
     ),
-
-
-],
+]

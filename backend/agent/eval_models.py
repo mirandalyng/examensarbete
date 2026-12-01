@@ -1,9 +1,12 @@
+from charset_normalizer import detect
+# https://methodshub.gesis.org/library/tutorials/Language_Detection_Tutorial/1/
+
 from pydantic_evals.evaluators import (
     Evaluator,
     EvaluatorContext,
 )
 from dataclasses import dataclass
-from deps import FollowUps, MusicData
+from backend.agent.deps import FollowUps, MusicData
 
 
 @dataclass
@@ -21,8 +24,8 @@ class OptionsRule(Evaluator):
 
 # input : MusicData
 # output: FollowUps
-    def evaluate(self, ctx: EvaluatorContext[MusicData, FollowUps]) -> bool:
-        song = ctx.inputs
+    def evaluate(self, ctx: EvaluatorContext[MusicAgentInput, FollowUps]) -> bool:
+        song = ctx.inputs.client
         options = ctx.output.options  # options in FollowUps
 
         is_famous = song.artist_popularity > 90 and song.track_popularity > 90
@@ -37,8 +40,8 @@ class OptionsRule(Evaluator):
 class NoNames(Evaluator):
     """Neither artist name or song title can be names in qustion, follow up question or answer. """
 
-    def evaluate(self, ctx: EvaluatorContext[MusicData, FollowUps]) -> bool:
-        song = ctx.inputs
+    def evaluate(self, ctx: EvaluatorContext[MusicAgentInput, FollowUps]) -> bool:
+        song = ctx.inputs.client
         output = ctx.output
 
         # forbidden names to mention
@@ -60,6 +63,3 @@ class NoNames(Evaluator):
                 return False
 
         return True
-
-
-# Check for swedish followup
