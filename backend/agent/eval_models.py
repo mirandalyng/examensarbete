@@ -1,6 +1,5 @@
 from charset_normalizer import detect
-# https://methodshub.gesis.org/library/tutorials/Language_Detection_Tutorial/1/
-
+# https://www.w3schools.in/python/examples/language-detection
 from pydantic_evals.evaluators import (
     Evaluator,
     EvaluatorContext,
@@ -63,3 +62,13 @@ class NoNames(Evaluator):
                 return False
 
         return True
+
+
+# FallbackConsistent:
+# Kontrollerar att output.used_fallback är sant om och bara om output.source_title == "metadata",
+# så flaggan och källtypen aldrig motsäger varandra(läser output).
+# Källa angiven: Kontrollerar att när output.used_fallback är falskt så är output.source_title inte "metadata" och output.source_fact är inte tom, så ett icke-fallback-svar faktiskt har en källa och ett källfaktum(läser output).
+
+
+@dataclass
+class FallBack(Evaluator):

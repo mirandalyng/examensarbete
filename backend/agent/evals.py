@@ -54,7 +54,7 @@ dataset = Dataset(
         LLMJudge(
             rubric=(
                 "source_title is about the right artist or song. "
-                "Not a similare name. "
+                "Not a similar name or namesake. "
                 "This is for the wikipedia data"
             ),
             model=model,
@@ -70,7 +70,18 @@ dataset = Dataset(
             ),
             model=model,
             include_input=True,
-            assertion={"evaluation_name": "options_disctractions",
+            assertion={"evaluation_name": "distractors",
+                       "include_reason": True}
+        ),
+        LLMJudge(
+            rubric=(
+                "The question, options (if any), and answer must be written in Swedish. "
+                "FAIL if the output is written in English or another language. "
+                "PASS if it is in Swedish, even if proper nouns or common music terms appear."
+            ),
+            model=model,
+            include_input=False,
+            assertion={"evaluation_name": "language_swe",
                        "include_reason": True}
         ),
 
