@@ -25,9 +25,10 @@ dataset = Dataset(
     cases=cases,
     # Evaluators imported from eval_models
     evaluators=[
+        # Code based evaluators
         OptionsRule(),
         NoNames(),
-        MaxDuration(60),
+        # LLM Judges
         LLMJudge(
             rubric=(
                 "The question and the correct answer must follow from source_fact. "
@@ -39,7 +40,43 @@ dataset = Dataset(
             model=model,
             include_input=True,
             assertion={"evaluation_name": "grounded", "include_reason": True}
-        )
+        ),
+        LLMJudge(
+            rubric=(
+                "The question is simple. "
+                "Debilitating illness, mental health issues, abuse, "
+                "legal problems, and other private matters."
+            ),
+            model=model,
+            include_input=True,
+            assertion={"evaluation_name": "light_tone", "include_reason": True}
+        ),
+        LLMJudge(
+            rubric=(
+                "source_title is about the right artist or song. "
+                "Not a similare name. "
+                "This is for the wikipedia data"
+            ),
+            model=model,
+            include_input=True,
+            assertion={"evaluation_name": "right_article",
+                       "include_reason": True}
+        ),
+        LLMJudge(
+            rubric=(
+                "When options are provided, "
+                "incorrect options must be plausible yet clearly wrong,"
+                " and none of them may also be correct."
+            ),
+            model=model,
+            include_input=True,
+            assertion={"evaluation_name": "options_disctractions",
+                       "include_reason": True}
+        ),
+
+        # Built in evaluators
+        MaxDuration(60),
+        MaxModelRequests(3),
     ],
 )
 
