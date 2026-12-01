@@ -20,6 +20,9 @@ music_agent = Agent(
     tools=[search_wikipedia],
 )
 
+def build_message(track: MusicData) -> str:
+    return f"Låtdata: {track.model_dump()}"
+
 
 """ 
 Dynamic instructions: runs on every agent.run() and adds the track data
