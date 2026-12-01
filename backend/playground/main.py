@@ -43,7 +43,7 @@ async def main():
     for name, deps in TEST_TRACKS.items():
         with logfire.span("playground test: {name}", name=name):
             try:
-                result = await music_agent.run(PROMPT, deps=deps)
+                result = await music_agent.run(f"Låtdata: {deps.model_dump()}", deps=deps)
                 print(f"\n=== {name} ===\n{result.output.model_dump_json(indent=2)}")
             except Exception as e:
                 print(f"\n=== {name} FEL: {type(e).__name__}: {e}")
