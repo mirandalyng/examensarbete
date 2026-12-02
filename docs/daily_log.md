@@ -522,5 +522,6 @@ docker compose down
 uv run python -m backend.agent.evals
 ```
 **Vill du se det i logfire**
-- Öppna trace i logfire
-- Öppna evals inne i trace och för att se hur alla evals har gått
+- Öppna *live* i logfire
+- Open experiment in evals (står på sidan när du klickar och ser flödet)
+- Källor på LLM judge osv ligger i sources 
