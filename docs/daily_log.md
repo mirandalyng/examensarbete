@@ -525,3 +525,20 @@ uv run python -m backend.agent.evals
 - Öppna *live* i logfire
 - Open experiment in evals (står på sidan när du klickar och ser flödet)
 - Källor på LLM judge osv ligger i sources 
+
+### 4/12 - Prompt test v4
+
+#### Medverkande: Rickard
+
+#### Beskrivning:
+- v4 löste det den skulle: inga påståenden utöver källan (Billie Jean), alltid riktiga citat, och rätt format vid fallback (krävs för evals-regeln `FallBack`)
+- Nackdel: agenten spelar säkrare och väljer oftare siffror, som är lätta att citera men svåra för fans
+
+#### Information:
+- Byt version: spara prompten i Logfire, sätt `latest`, kör igen
+- Kör från roten: `uv run python -m backend.playground.main` för att testa
+
+#### Todo:
+- Möjlig v5 (testas separat): "Avoid questions where the answer is only a number or a year, unless it is something fans would know."
+
+---
