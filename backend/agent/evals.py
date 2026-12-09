@@ -7,7 +7,10 @@ from backend.agent.eval_models import FallBack, NoNames, OptionsRule, MusicAgent
 from backend.agent.cases import cases
 from backend.agent.deps import FollowUps
 from backend.agent.llm_judges import judges
+import logfire
 
+logfire.configure()
+logfire.instrument_pydantic_ai()
 
 # EVALUATORS
 dataset = Dataset(
