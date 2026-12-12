@@ -45,6 +45,21 @@ def fetch_followups(tracks: list[dict]) -> list[dict]:
 
 # ---------- UI-delar ----------
 
+def how_to_play():
+    with st.expander("Så spelar ni", icon=":material/help:"):
+        st.markdown("""
+            1. **Utse en quizledare.** Ledaren sköter appen, och bara ledaren får se skärmen.
+            2. **Alla andra** tar fram papper och penna eller mobilen.
+            3. **Lyssna.** Ledaren spelar låten.
+            4. **Skriv ner** låtens namn och artisten eller gruppen.
+            5. **Bonusfråga.** Ledaren läser frågan och svarsalternativen, och ni skriver ert svar.
+            6. **Rätta** efter sista låten. Ledaren läser upp facit.
+
+            **Poäng:** 1 för rätt låt, 1 för rätt artist/grupp och 1 för rätt bonussvar.
+            Flest poäng vinner!
+        """)
+
+
 def logo():
     st.logo(str(ASSETS / "logo.png"),
             icon_image=str(ASSETS / "icon.png"), size="large")
@@ -107,6 +122,7 @@ def question_card(i: int, track: dict, followup: dict):
 def display_quiz():
     header(ASSETS / "header.png")
     logo()
+    how_to_play()
     submitted, count, decades, genres = filter_form()
 
     if submitted:
