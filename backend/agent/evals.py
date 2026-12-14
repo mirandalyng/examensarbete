@@ -1,13 +1,14 @@
-
-from pydantic_evals.evaluators import MaxDuration, MaxModelRequests
 import asyncio
-from backend.agent.agent import music_agent
+
+import logfire
 from pydantic_evals import Dataset
-from backend.agent.eval_models import FallBack, NoNames, OptionsRule, MusicAgentInput
+from pydantic_evals.evaluators import MaxDuration, MaxModelRequests
+
+from backend.agent.agent import music_agent
 from backend.agent.cases import cases
 from backend.agent.deps import FollowUps
+from backend.agent.eval_models import FallBack, MusicAgentInput, NoNames, OptionsRule
 from backend.agent.llm_judges import judges
-import logfire
 
 logfire.configure()
 logfire.instrument_pydantic_ai()
@@ -27,7 +28,6 @@ dataset = Dataset(
         # Built in evaluators
         MaxDuration(60),
         MaxModelRequests(3),
-
     ],
 )
 
@@ -38,7 +38,7 @@ async def run_agent(inp: MusicAgentInput) -> FollowUps:
 
 
 async def main():
-    report = await dataset.evaluate(run_agent, max_concurrency=1) # one case at a time, the free NVIDIA tier returns 429 otherwise.
+    report = await dataset.evaluate(run_agent, max_concurrency=1)  # one case at a time, the free NVIDIA tier returns 429 otherwise.
     report.print()
 
 

@@ -1,10 +1,11 @@
-from charset_normalizer import detect
 # https://www.w3schools.in/python/examples/language-detection
+from dataclasses import dataclass
+
 from pydantic_evals.evaluators import (
     Evaluator,
     EvaluatorContext,
 )
-from dataclasses import dataclass
+
 from backend.agent.deps import FollowUps, MusicData
 
 
@@ -21,8 +22,8 @@ class MusicAgentInput:
 class OptionsRule(Evaluator):
     """Both popularity > 90 = No options. Otherwise exactly 3 options."""
 
-# input : MusicData
-# output: FollowUps
+    # input : MusicData
+    # output: FollowUps
     def evaluate(self, ctx: EvaluatorContext[MusicAgentInput, FollowUps]) -> bool:
         song = ctx.inputs.client
         options = ctx.output.options  # options in FollowUps
@@ -37,15 +38,14 @@ class OptionsRule(Evaluator):
 # Dataclass to check no names (song or artist) is named
 @dataclass
 class NoNames(Evaluator):
-    """Neither artist name or song title can be names in qustion, follow up question or answer. """
+    """Neither artist name or song title can be names in qustion, follow up question or answer."""
 
     def evaluate(self, ctx: EvaluatorContext[MusicAgentInput, FollowUps]) -> bool:
         song = ctx.inputs.client
         output = ctx.output
 
         # forbidden names to mention
-        names = [song.title_normalized, song.track_name,
-                 song.primary_artist, *song.artist_list]
+        names = [song.title_normalized, song.track_name, song.primary_artist, *song.artist_list]
 
         # Convert all the outputs to lowercase
         text = output.correct_answer + " " + output.question

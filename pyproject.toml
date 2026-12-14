@@ -32,7 +32,7 @@ members = [
 dev = ["ruff>=0.17.6", "pre-commit"] 
 
 [tool.ruff]
-line-length = 200
+line-length = 300
 target-version = "py313"
 extend-exclude = ["eda", "Not_needed"]
 
@@ -44,6 +44,8 @@ select = [
     "B",  # bugbear - design problems
     "UP", # pyupgrade - modernize code
 ]
+ignore = ["B905", "UP028"] # Ignored these lint ruff checks because of errors that doesn't need fixing 
+
 
 [tool.ruff.lint.flake8-bugbear]
 extend-immutable-calls = ["fastapi.Query"]

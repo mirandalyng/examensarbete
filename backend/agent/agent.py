@@ -1,10 +1,10 @@
+import logfire
+from pydantic_ai import Agent, RunContext
+
 from .deps import FollowUps, MusicData
 from .model import nvidia_model
 from .prompts import get_prompt
-from pydantic_ai import Agent, RunContext
 from .tools import search_wikipedia
-import logfire
-
 
 logfire.instrument_pydantic_ai()
 logfire.instrument_httpx()
@@ -20,6 +20,7 @@ music_agent = Agent(
     tools=[search_wikipedia],
 )
 
+
 def build_message(track: MusicData) -> str:
     return f"Låtdata: {track.model_dump()}"
 
@@ -31,15 +32,12 @@ follow-up questions and correct answers on real data instead of guessing.
 The static prompt from Logfire is combined with this text.
 """
 
+
 @music_agent.instructions
 def track_context(ctx: RunContext[MusicData]) -> str:
     d = ctx.deps
     is_famous = d.artist_popularity > 90 and d.track_popularity > 90
-    mode = (
-        "Give no options (options = null). correct_answer should be short with only one answer "
-        if is_famous
-        else "Give EXACTLY 3 options"
-    )
+    mode = "Give no options (options = null). correct_answer should be short with only one answer " if is_famous else "Give EXACTLY 3 options"
     lines = [
         f"Låt: {d.title_normalized}",
         f"Huvudartist: {d.primary_artist}",

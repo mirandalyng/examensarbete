@@ -5,6 +5,7 @@ def get_genres(df: pd.DataFrame) -> list[str]:
     """Alla genres som finns i datan, sorterade (till selectbox/multiselect)."""
     return sorted(df["genres"].explode().dropna().unique().tolist())
 
+
 # No genre selected (None) -> no filtering, return all tracks
 
 
@@ -33,11 +34,13 @@ def filter_by_genre(df: pd.DataFrame, genres: str | list[str]) -> pd.DataFrame:
         # (normalized the same way) is in the wanted set.
         # This makes the filter an OR: a track matches if it has at least
         # one of the selected genres.
-        lambda row: any(g in wanted for g in row)
-        # Guard: only do the check if the cell is not None and not empty
-        if row is not None and len(row) > 0
-        # Tracks with no genres (None or []) can never match, so mark them False
-        else False
+        lambda row: (
+            any(g in wanted for g in row)
+            # Guard: only do the check if the cell is not None and not empty
+            if row is not None and len(row) > 0
+            # Tracks with no genres (None or []) can never match, so mark them False
+            else False
+        )
     )
 
     # Keep only the rows where the mask is True

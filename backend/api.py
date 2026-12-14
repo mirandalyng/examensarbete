@@ -1,6 +1,6 @@
 import asyncio
 
-from agent.agent import music_agent, build_message
+from agent.agent import build_message, music_agent
 from agent.deps import MusicData
 from fastapi import FastAPI, HTTPException, Query
 from utils.filter_decades import get_decades

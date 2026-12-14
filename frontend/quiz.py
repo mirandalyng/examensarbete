@@ -1,10 +1,10 @@
 import os
+import uuid
+from datetime import datetime
 from pathlib import Path
 
 import requests
 import streamlit as st
-import uuid
-from datetime import datetime
 
 # Base URL for API
 API_URL = os.getenv("API_URL", "http://localhost:8000")
@@ -44,20 +44,25 @@ def fetch_followups(tracks: list[dict]) -> list[dict]:
         st.stop()
     return r.json()
 
+
 # save quiz
 def save_current_quiz(name, tracks, followups, decades, genres):
     saved = st.session_state.setdefault("saved_quizzes", [])
-    saved.append({
-        "id": uuid.uuid4().hex,
-        "name": name,
-        "created": datetime.now().strftime("%Y-%m-%d %H:%M"),
-        "decades": decades,
-        "genres": genres,
-        "tracks": tracks,
-        "followups": followups,
-    })
+    saved.append(
+        {
+            "id": uuid.uuid4().hex,
+            "name": name,
+            "created": datetime.now().strftime("%Y-%m-%d %H:%M"),
+            "decades": decades,
+            "genres": genres,
+            "tracks": tracks,
+            "followups": followups,
+        }
+    )
+
 
 # ---------- UI-delar ----------
+
 
 def how_to_play():
     with st.expander("Så spelar ni", icon=":material/help:"):
@@ -76,8 +81,7 @@ def how_to_play():
 
 
 def logo():
-    st.logo(str(ASSETS / "logo.png"),
-            icon_image=str(ASSETS / "icon.png"), size="large")
+    st.logo(str(ASSETS / "logo.png"), icon_image=str(ASSETS / "icon.png"), size="large")
 
 
 def header(path):
@@ -91,19 +95,13 @@ def filter_form():
     with st.form("filters", border=True):
         col1, col2, col3 = st.columns([2, 2, 1])
         with col1:
-            decades = st.multiselect(
-                "Årtionde", options=filters["decades"], placeholder="Alla"
-            )
+            decades = st.multiselect("Årtionde", options=filters["decades"], placeholder="Alla")
         with col2:
-            genres = st.multiselect(
-                "Genre", options=filters["genres"], placeholder="Alla"
-            )
+            genres = st.multiselect("Genre", options=filters["genres"], placeholder="Alla")
         with col3:
             count = st.selectbox("Antal låtar", options=filters["count"])
 
-        submitted = st.form_submit_button(
-            "Skapa quiz", icon=":material/graphic_eq:", type="primary", width="stretch"
-        )
+        submitted = st.form_submit_button("Skapa quiz", icon=":material/graphic_eq:", type="primary", width="stretch")
 
     return submitted, count, decades, genres
 
@@ -134,20 +132,21 @@ def question_card(i: int, track: dict, followup: dict):
 
 # ---------- Save quiz ----------
 
+
 @st.dialog("Spara quiz")
 def save_dialog(tracks, followups, decades, genres):
-    name = st.text_input(
-        "Namnge ditt quiz", placeholder="t.ex Fredagsquiz 80-tal", max_chars=60
-    )
+    name = st.text_input("Namnge ditt quiz", placeholder="t.ex Fredagsquiz 80-tal", max_chars=60)
     if st.button("Spara", type="primary", icon=":material/bookmark:", width="stretch"):
         if not name.strip():
             st.error("Ge quizet ett namn.")
             return
         save_current_quiz(name.strip(), tracks, followups, decades, genres)
         st.session_state["quiz_saved"] = True
-        st.rerun() # Closes down the dialog and updates the button
+        st.rerun()  # Closes down the dialog and updates the button
+
 
 # ---------- Main ----------
+
 
 def display_quiz():
     header(ASSETS / "header.png")
@@ -185,7 +184,11 @@ def display_quiz():
             save_dialog(tracks, followups, f.get("decades", []), f.get("genres", []))
 
         for i, (t, f) in enumerate(zip(tracks, followups), start=1):
-                    question_card(i, t, f,)
+            question_card(
+                i,
+                t,
+                f,
+            )
 
 
 if __name__ == "__main__":
