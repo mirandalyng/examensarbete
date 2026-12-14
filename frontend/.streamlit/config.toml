@@ -1,0 +1,24 @@
+# [theme]
+# base = "dark"
+# primaryColor = "#F2B66D"
+# backgroundColor = "#121417"
+# secondaryBackgroundColor = "#1C1F24"
+# textColor = "#E8E6E3"
+# linkColor = "#F2B66D"
+# borderColor = "#2C3038"
+# showWidgetBorder = true
+# baseRadius = "0.6rem"
+# buttonRadius = "0.6rem"
+# font = "sans serif"
+
+
+[theme]
+base = "dark"
+primaryColor = "#E040FB"
+backgroundColor = "#0B0A1A"
+secondaryBackgroundColor = "#1A1833"
+textColor = "#EDE7F6"
+borderColor = "#3D2E6B"
+showWidgetBorder = true
+baseRadius = "0.75rem"
+buttonRadius = "full"
