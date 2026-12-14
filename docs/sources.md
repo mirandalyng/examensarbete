@@ -1,27 +1,25 @@
 # Sources
-**PLACE YOUR SOURCES HERE:**
 
+## LLM Judge & Evals 
+- Pydantic. LLM as a judge - https://pydantic.dev/logfire/llm-as-a-judge
 
-#### LLM Judge & Evals 
-https://pydantic.dev/logfire/llm-as-a-judge
+- Pydantic articles. LLM as a judge - https://pydantic.dev/articles/llm-as-a-judge
 
+- Langfuse. Evaluation methods - https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge
 
-https://pydantic.dev/articles/llm-as-a-judge
+- Pydantic. Evaluators. LLM judge - https://pydantic.dev/docs/ai/evals/evaluators/llm-judge/
 
-https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge
+- Pydantic Logfire. Evals - https://pydantic.dev/docs/logfire/instrument/typescript/evals/
 
-https://pydantic.dev/docs/ai/evals/evaluators/llm-judge/
+## Embeddings
+- LanceDB. Quickstart - https://docs.lancedb.com/embedding/quickstart
 
-https://pydantic.dev/docs/logfire/instrument/typescript/evals/
+## Embedding models
+- Sbert - https://www.sbert.net/
 
-#### Embeddings
-https://docs.lancedb.com/embedding/quickstart
+- Sbert - sentence transformer - https://www.sbert.net/docs/sentence_transformer/pretrained_models.html
 
-#### Embedding models
-https://www.sbert.net/
-
-https://www.sbert.net/docs/sentence_transformer/pretrained_models.html
-https://huggingface.co/models?library=sentence-transformers
+- Hugging face - sentence transformer - https://huggingface.co/models?library=sentence-transformers
 
 ## Data
 - Kaggle (yamaerenay): Spotify Dataset 1921–2020, 600k+ Tracks (tracks.csv, artists.csv). https://www.kaggle.com/datasets/yamaerenay/spotify-dataset-19212020-600k-tracks (verify)
