@@ -38,7 +38,7 @@ async def run_agent(inp: MusicAgentInput) -> FollowUps:
 
 
 async def main():
-    report = await dataset.evaluate(run_agent)
+    report = await dataset.evaluate(run_agent, max_concurrency=1) # one case at a time, the free NVIDIA tier returns 429 otherwise.
     report.print()
 
 

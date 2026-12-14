@@ -542,3 +542,13 @@ uv run python -m backend.agent.evals
 - Möjlig v5 (testas separat): "Avoid questions where the answer is only a number or a year, unless it is something fans would know."
 
 ---
+
+### 14/12 - Sparade quiz
+
+#### Medverkande: Lisa
+
+#### Beskrivning:
+- lagt till funktion för att kunna spara genererade quiz
+
+#### Information: - vilken fil du jobbat i - var finns ytterligare information - ex mapp/fil
+- frontend/quiz.py och saved_quiz
