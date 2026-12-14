@@ -1,0 +1,4 @@
+## Domaren (LLMJudge)
+- Byttes från Nemotron till Inkling 2 Small (Thinking Machines), så att agentens egen modell inte bedömer sina svar. MiniMax M3.1 Flash testades först men gav 429 (rate limit) på gratisnivån.
+- Svenska anges inte i modellkortet, men verifierades: med agentens svenska svar blev language_swe godkänd i 3/3 fall. Med ett påhittat engelskt svar (fake_english_agent) blev den underkänd i 3/3.
+- language_swe underkände först en svensk fråga, eftersom domaren räknade med det engelska citatet i source_fact. Rubriken förtydligades så att bara question, options och correct_answer bedöms.
