@@ -1,15 +1,15 @@
-from pydantic import BaseModel, model_validator, Field
+from pydantic import BaseModel, model_validator
 
 
 # The structured data that the agent recives
 class MusicData(BaseModel):
     spotify_url: str
-    track_name: str 
-    title_normalized: str # search + validation
-    primary_artist: str # for search
-    artist_list: list[str] # validator
-    #artist_id: str
-    #artist_names: str
+    track_name: str
+    title_normalized: str  # search + validation
+    primary_artist: str  # for search
+    artist_list: list[str]  # validator
+    # artist_id: str
+    # artist_names: str
     genres: list[str]
     release_year: int
     decade: int
@@ -26,9 +26,9 @@ class FollowUps(BaseModel):
     # Optional: None (or left out) means an open question without alternatives
     options: list[str] | None = None
     correct_answer: str
-    source_title: str # Wikipedia-article title, or "metadata"
-    source_fact: str # lines that confirm the answerr
-    used_fallback: bool # True if the question is from the 'metadata'
+    source_title: str  # Wikipedia-article title, or "metadata"
+    source_fact: str  # lines that confirm the answerr
+    used_fallback: bool  # True if the question is from the 'metadata'
 
     # Validator: runs automatically after the model has returned its answer
     # (mode="after" means all fields are already filled in and type-checked)

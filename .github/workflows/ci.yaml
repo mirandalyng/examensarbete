@@ -1,0 +1,60 @@
+name: CI Workflow
+
+on:
+    pull_request:
+        branches:
+            - main
+
+jobs:
+    lint:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+
+            - name: Install uv
+              uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
+              with:
+                  python-version: "3.13"
+
+            - run: uv sync --all-packages
+
+            - name: Ruff lint
+              run: uv run ruff check .
+
+            - name: Ruff format check
+              run: uv run ruff format --check .
+              
+
+    evals-tests:
+        runs-on: ubuntu-latest
+        needs: lint
+        env:
+            NVIDIA_API: ${{ secrets.NVIDIA_API }}
+            LOGFIRE_TOKEN: ${{ secrets.LOGFIRE_TOKEN }}
+            LOGFIRE_API_KEY: ${{ secrets.LOGFIRE_API_KEY }}
+        steps:
+            - uses: actions/checkout@v7
+
+            - name: Install uv
+              uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
+              with:
+                  python-version: "3.13"
+
+            - run: uv sync --all-packages
+
+            - name: Run evals
+              run: uv run python -m backend.agent.evals
+
+    docker-test:
+        runs-on: ubuntu-latest
+        needs: evals-tests
+        steps:
+            - uses: actions/checkout@v7
+            # needs to create an emtpy file to be able to test that the images are build
+            # else error will accure
+            # because the duckdb is not pushed 
+            - name: Create empty files for build
+              run: mkdir -p duckdb && touch duckdb/warehouse.duckdb .env
+
+            - name: Build images
+              run: docker compose build

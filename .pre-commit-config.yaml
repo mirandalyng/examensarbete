@@ -1,0 +1,7 @@
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6 # use the version you have in uv.lock
+    hooks:
+      - id: ruff-check # linting
+        args: [--fix, --exit-non-zero-on-fix]
+      - id: ruff-format # formatting (optional, remove if you don't use ruff format)

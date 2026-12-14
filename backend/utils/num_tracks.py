@@ -1,7 +1,7 @@
+import pandas as pd
 from utils.filter_decades import filter_by_decades
 from utils.filter_genres import filter_by_genre
 from utils.randomize import randomize
-import pandas as pd
 
 
 def num_of_tracks(df, count, decades=None, genres=None, seed=None) -> pd.DataFrame:
