@@ -28,3 +28,22 @@ members = [
     "frontend",
 ]
 
+[dependency-groups]
+dev = ["ruff>=0.17.6", "pre-commit"] 
+
+[tool.ruff]
+line-length = 200
+target-version = "py313"
+extend-exclude = ["eda", "Not_needed"]
+
+[tool.ruff.lint]
+select = [
+    "E",  # pycodestyle errors, E501 line too long, E711 comparison to None
+    "F",  # pyflakes, F401 - imported but unused, F841 - local variable assigned but not used
+    "I",  # import sorting
+    "B",  # bugbear - design problems
+    "UP", # pyupgrade - modernize code
+]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Query"]
