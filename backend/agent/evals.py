@@ -4,7 +4,7 @@ import logfire
 from pydantic_evals import Dataset
 from pydantic_evals.evaluators import MaxDuration, MaxModelRequests
 
-from backend.agent.agent import music_agent
+from backend.agent.agent import build_message, music_agent
 from backend.agent.cases import cases
 from backend.agent.deps import FollowUps
 from backend.agent.eval_models import FallBack, MusicAgentInput, NoNames, OptionsRule
@@ -33,7 +33,8 @@ dataset = Dataset(
 
 
 async def run_agent(inp: MusicAgentInput) -> FollowUps:
-    result = await music_agent.run(inp.prompt, deps=inp.client)
+    message = build_message(inp.client) + " " + inp.prompt
+    result = await music_agent.run(message, deps=inp.client)
     return result.output
 
 

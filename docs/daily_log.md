@@ -552,3 +552,33 @@ uv run python -m backend.agent.evals
 
 #### Information: - vilken fil du jobbat i - var finns ytterligare information - ex mapp/fil
 - frontend/quiz.py och saved_quiz
+
+### 14/12 - Ny domarmodell i evals, rubriker och städning
+
+#### Medverkande: Rickard
+
+#### Beskrivning:
+- **Ny modell för LLM-domaren** (`llm_judges.py`): Nemotron → Inkling 2 Small (Thinking Machines). Domaren ska inte vara samma modell som agenten, eftersom den då har samma blinda fläckar och kan vara för snäll mot sina egna svar.
+  - MiniMax M3.1 Flash testades först men gav 429 (Too Many Requests) på NVIDIAs gratisnivå. Domare som får 429 räknas inte som underkända, utan försvinner tyst ur resultatet.
+- **Svenska verifierat:** modellkortet anger inte svenska. Testat med `fake_english_agent` (påhittat engelskt svar): `language_swe` underkände 3/3. Med agentens svenska svar godkändes 3/3.
+- **Rubriker:**
+  - `language_swe`: bedömer bara question, options och correct_answer. source_fact är på engelska med flit (ordagrant citat) och fick domaren att underkänna svenska frågor
+  - `light_tone`: rubriken sa inte vad som skulle underkännas. Nu: FAIL vid sjukdom, psykisk ohälsa, övergrepp, juridiska problem. Död står inte med, eftersom den togs bort ur prompten med flit
+  - `grounded`: FAIL om frågan ändrar betydelsen av source_fact
+  - Resultat av ny evals-körning med skärpt `grounded`: 100% korrekt
+- **Fynd:** Dancing Queen-frågan "I vilket land blev låten artistens enda etta?" var fel. Källan säger enda ettan *i USA*, och etta i 15 andra länder. `grounded` missade det, och `language_swe` underkände men av fel skäl (bedömde innehållet). Därför måste man läsa domarnas motiveringar och inte bara räkna bockar.
+- **cases.py / evals.py:** evals skickar nu `build_message(...)`, samma meddelande som appen. `prompt` är extra text som läggs efter (används av prompt_injection).
+- **README:** rätt eval-kommando, Logfire-steg (prompt + label latest), datakällorna var omkastade, bonusfrågans exempel matchar prompt v4, Known limitations (Spotify, årtal från nyutgåvor), GitDiagram hopfällbara.
+- **.env.example:** rätt variabelnamn (`NVIDIA_API`, `LOGFIRE_TOKEN`).
+
+#### Information:
+- backend/agent/llm_judges.py
+- backend/agent/evals.py
+- backend/agent/cases.py
+- README.md
+- .env.example
+
+#### Todo:
+- Städning (Not_needed/, .lance-filer, gamla grenar m.m.)
+- Sparade quiz: permanent lagring eller ändra texten i README
+- Project structure (tree) i README
