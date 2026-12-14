@@ -3,6 +3,8 @@ from pathlib import Path
 
 import requests
 import streamlit as st
+import uuid
+from datetime import datetime
 
 # Base URL for API
 API_URL = os.getenv("API_URL", "http://localhost:8000")
@@ -42,6 +44,18 @@ def fetch_followups(tracks: list[dict]) -> list[dict]:
         st.stop()
     return r.json()
 
+# save quiz
+def save_current_quiz(name, tracks, followups, decades, genres):
+    saved = st.session_state.setdefault("saved_quizzes", [])
+    saved.append({
+        "id": uuid.uuid4().hex,
+        "name": name,
+        "created": datetime.now().strftime("%Y-%m-%d %H:%M"),
+        "decades": decades,
+        "genres": genres,
+        "tracks": tracks,
+        "followups": followups,
+    })
 
 # ---------- UI-delar ----------
 
@@ -54,6 +68,7 @@ def how_to_play():
             4. **Skriv ner** låtens namn och artisten eller gruppen.
             5. **Bonusfråga.** Ledaren läser frågan och svarsalternativen, och ni skriver ert svar.
             6. **Rätta** efter sista låten. Ledaren läser upp facit.
+            7. **Spara quiz** för att återanvända det.   
 
             **Poäng:** 1 för rätt låt, 1 för rätt artist/grupp och 1 för rätt bonussvar.
             Flest poäng vinner!
@@ -116,8 +131,23 @@ def question_card(i: int, track: dict, followup: dict):
             st.markdown(f"**Bonusfråga:** {followup['correct_answer']}")
         st.divider()
 
-# ---------- Main ----------
 
+# ---------- Save quiz ----------
+
+@st.dialog("Spara quiz")
+def save_dialog(tracks, followups, decades, genres):
+    name = st.text_input(
+        "Namnge ditt quiz", placeholder="t.ex Fredagsquiz 80-tal", max_chars=60
+    )
+    if st.button("Spara", type="primary", icon=":material/bookmark:", width="stretch"):
+        if not name.strip():
+            st.error("Ge quizet ett namn.")
+            return
+        save_current_quiz(name.strip(), tracks, followups, decades, genres)
+        st.session_state["quiz_saved"] = True
+        st.rerun() # Closes down the dialog and updates the button
+
+# ---------- Main ----------
 
 def display_quiz():
     header(ASSETS / "header.png")
@@ -131,10 +161,13 @@ def display_quiz():
             if not tracks:
                 st.session_state.pop("tracks", None)
                 st.session_state.pop("followups", None)
+                st.session_state.pop("quiz_filters", None)
                 st.warning("Tyst på dansgolvet… testa andra filter.")
             else:
                 st.session_state["tracks"] = tracks
                 st.session_state["followups"] = fetch_followups(tracks)
+                st.session_state["quiz_filters"] = {"decades": decades, "genres": genres}
+                st.session_state["quiz_saved"] = False
 
     if "tracks" in st.session_state and "followups" in st.session_state:
         tracks = st.session_state["tracks"]
@@ -142,8 +175,17 @@ def display_quiz():
 
         st.space("medium")
 
+        already_saved = st.session_state.get("quiz_saved", False)
+        if st.button(
+            "Sparat" if already_saved else "Spara quiz",
+            icon=":material/check:" if already_saved else ":material/bookmark:",
+            disabled=already_saved,
+        ):
+            f = st.session_state.get("quiz_filters", {})
+            save_dialog(tracks, followups, f.get("decades", []), f.get("genres", []))
+
         for i, (t, f) in enumerate(zip(tracks, followups), start=1):
-            question_card(i, t, f,)
+                    question_card(i, t, f,)
 
 
 if __name__ == "__main__":
