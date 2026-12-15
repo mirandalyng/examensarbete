@@ -1,5 +1,0 @@
-{
-    "dbt.queryLimit": 100,
-    "python-envs.defaultEnvManager": "ms-python.python:system",
-    "dbt.perspectiveTheme": "Pro Dark"
-}
