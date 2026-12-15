@@ -1,3 +1,6 @@
+# --- Test file for Logfire Prompts ---
+
+# --- Imports ---
 import asyncio
 
 import logfire
@@ -5,13 +8,13 @@ import logfire
 from backend.agent.agent import build_message, music_agent
 from backend.agent.deps import MusicData
 
-# Connect to Logfire
-# logfire.configure()
-# logfire.instrument_system_metrics()
+# --- Logging & Instrumentation ---
 logfire.instrument_pydantic_ai()
 
 
+# --- Helper Functions ---
 def track(title, artist, year, genres, album, artist_pop, track_pop, artists=None):
+    """Creates a MusicData test fixture from simplified track parameters."""
     return MusicData(
         spotify_url="...",
         track_name=title,
@@ -27,6 +30,7 @@ def track(title, artist, year, genres, album, artist_pop, track_pop, artists=Non
     )
 
 
+# --- Test Fixtures ---
 TEST_TRACKS = {
     "mellan_70tal": track("Dancing Queen", "ABBA", 1976, ["pop"], "Arrival", 85, 80),
     "känd_80tal": track("Billie Jean", "Michael Jackson", 1982, ["pop"], "Thriller", 95, 92),
@@ -39,7 +43,9 @@ TEST_TRACKS = {
 }
 
 
+# --- Playground Runner ---
 async def main():
+    """Runs the music agent sequentially across all predefined test tracks and prints JSON outputs."""
     for name, deps in TEST_TRACKS.items():
         with logfire.span("playground test: {name}", name=name):
             try:
@@ -49,29 +55,6 @@ async def main():
                 print(f"\n=== {name} FEL: {type(e).__name__}: {e}")
 
 
+# --- Entrypoint ---
 if __name__ == "__main__":
     asyncio.run(main())
-
-
-# async def main(prompt: str, deps: MusicData):
-#     result = await music_agent.run(prompt, deps=deps)
-#     print(result.output)
-
-
-# # Test
-# if __name__ == "__main__":
-#     test_track = MusicData(
-#     spotify_url="...",
-#     track_name="Dancing Queen",
-#     title_normalized="Dancing Queen",
-#     primary_artist="ABBA",
-#     artist_list=["ABBA"],
-#     genres=["pop"],
-#     release_year=1976,
-#     decade=1970,
-#     album="Arrival",
-#     artist_popularity=85,
-#     track_popularity=80,
-# )
-#     asyncio.run(
-#         main("Skapa en följdfråga om vilka som är med i bandet.", test_track))

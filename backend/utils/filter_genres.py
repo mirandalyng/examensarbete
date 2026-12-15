@@ -1,15 +1,21 @@
+# --- Imports ---
 import pandas as pd
 
 
+# --- Genre Filtering ---
 def get_genres(df: pd.DataFrame) -> list[str]:
-    """Alla genres som finns i datan, sorterade (till selectbox/multiselect)."""
+    """Returns all unique genres present in the dataset, sorted ascending (for selectbox/multiselect)."""
     return sorted(df["genres"].explode().dropna().unique().tolist())
 
 
 # No genre selected (None) -> no filtering, return all tracks
-
-
 def filter_by_genre(df: pd.DataFrame, genres: str | list[str]) -> pd.DataFrame:
+    """
+    Returns tracks matching one or more selected genres (OR logic).
+
+    genres can be a single genre string ("jazz") or a list (["jazz", "funk"]).
+    An empty list or None returns the full DataFrame (no filter).
+    """
     if genres is None:
         return df
 

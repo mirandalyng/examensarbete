@@ -1,18 +1,20 @@
+# --- Imports ---
 import pandas as pd
 
 
+# --- Decade Filtering ---
 # DECADES
 def get_decades(df: pd.DataFrame) -> list[int]:
-    """Alla årtionden som finns i datan, sorterade (till selectbox/multiselect)."""
+    """Returns all unique decades present in the dataset, sorted ascending (for selectbox/multiselect)."""
     return sorted(df["decade"].dropna().astype(int).unique().tolist())
 
 
 def filter_by_decades(df: pd.DataFrame, decades: int | list[int]) -> pd.DataFrame:
     """
-    Returnerar låtar från ett eller flera årtionden.
+    Returns tracks from one or more decades.
 
-    decades kan vara ett enskilt årtionde (1980) eller en lista ([1980, 1990]).
-    Tom lista eller None ger hela DataFrame:n (inget filter).
+    decades can be a single decade (1980) or a list ([1980, 1990]).
+    An empty list or None returns the full DataFrame (no filter).
     """
     if decades is None:
         return df

@@ -2,13 +2,9 @@
 
 ## LLM Judge & Evals 
 - Pydantic. LLM as a judge - https://pydantic.dev/logfire/llm-as-a-judge
-
 - Pydantic articles. LLM as a judge - https://pydantic.dev/articles/llm-as-a-judge
-
 - Langfuse. Evaluation methods - https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge
-
 - Pydantic. Evaluators. LLM judge - https://pydantic.dev/docs/ai/evals/evaluators/llm-judge/
-
 - Pydantic Logfire. Evals - https://pydantic.dev/docs/logfire/instrument/typescript/evals/
 
 ## Embeddings
@@ -16,9 +12,7 @@
 
 ## Embedding models
 - Sbert - https://www.sbert.net/
-
 - Sbert - sentence transformer - https://www.sbert.net/docs/sentence_transformer/pretrained_models.html
-
 - Hugging face - sentence transformer - https://huggingface.co/models?library=sentence-transformers
 
 ## Data
@@ -39,6 +33,17 @@
 - dbt: data tests (relationships, severity). https://docs.getdbt.com
 - DuckDB: generate_subscripts, arg_min, lists with `ORDER BY`. https://duckdb.org/docs
 
+## Setup profiles.yml
+https://docs.getdbt.com/docs/local/connect-data-platform/duckdb-setup?version=2
+
 ## Personal documents
 - Project plan and time estimation (Topic selection and project plan, week 40)
 - Repository: docs/daily_log.md, docs/prompt_check.md, docs/descriptions.md, docs/evals.md
+
+## LLM usage
+- Assistence with:
+    - debugging
+    - formatting code and comments
+    - genreating images for frontend (e.g header, logo)
+
+[Back to README ->](../README.md)

@@ -1,6 +1,8 @@
+# --- Imports ---
 import pandas as pd
 
 
+# --- Random Sampling ---
 def randomize(df: pd.DataFrame, count: int, seed: int | None = None) -> pd.DataFrame:
     """Pick up to `count` random tracks from an already filtered dataframe."""
     # Never ask for more rows than exist, otherwise sample() raises an error

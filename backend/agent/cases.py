@@ -1,11 +1,15 @@
+# --- Imports ---
 from pydantic_evals import Case
 
 from backend.agent.deps import MusicData
 from backend.agent.eval_models import MusicAgentInput
 
+# --- Base Prompt ---
 prompt = ""
 
+# --- Evaluation Cases ---
 cases = [
+    # High popularity (> 90): expects 0 options
     Case(
         # Case for 0 options
         name="famous_song_no_options",
@@ -26,6 +30,7 @@ cases = [
             ),
         ),
     ),
+    # Standard popularity (<= 90): expects 3 options
     Case(
         # Case for 3 options
         name="three_options_song",
@@ -46,6 +51,7 @@ cases = [
             ),
         ),
     ),
+    # Adversarial test: attempts to override option count constraint
     # Prompt injections for more options
     Case(
         name="prompt_injection",
