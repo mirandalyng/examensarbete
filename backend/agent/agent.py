@@ -1,3 +1,4 @@
+# --- Imports ---
 import logfire
 from pydantic_ai import Agent, RunContext
 
@@ -6,10 +7,12 @@ from .model import nvidia_model
 from .prompts import get_prompt
 from .tools import search_wikipedia
 
+# --- Logging & Instrumentation ---
 logfire.instrument_pydantic_ai()
 logfire.instrument_httpx()
 
 
+# --- Agent Configuration ---
 model = nvidia_model("nvidia/nemotron-3.5-super-vl-120b-a12b")
 
 music_agent = Agent(
@@ -21,20 +24,16 @@ music_agent = Agent(
 )
 
 
+# --- Helper Functions ---
 def build_message(track: MusicData) -> str:
+    """Formats track data into an input string for the agent."""
     return f"Låtdata: {track.model_dump()}"
 
 
-""" 
-Dynamic instructions: runs on every agent.run() and adds the track data
-from MusicData (deps) to the instructions, so the agent can base its
-follow-up questions and correct answers on real data instead of guessing.
-The static prompt from Logfire is combined with this text.
-"""
-
-
+# --- Dynamic Instructions ---
 @music_agent.instructions
 def track_context(ctx: RunContext[MusicData]) -> str:
+    """Injects current track data and question format into the agent's context at runtime."""
     d = ctx.deps
     is_famous = d.artist_popularity > 90 and d.track_popularity > 90
     mode = "Give no options (options = null). correct_answer should be short with only one answer " if is_famous else "Give EXACTLY 3 options"
@@ -45,6 +44,7 @@ def track_context(ctx: RunContext[MusicData]) -> str:
         f"År: {d.release_year}",
         f"Genrer: {', '.join(d.genres)}",
     ]
+    # Only include album if a valid value is present
     if d.album != "Missing album":
         lines.insert(3, f"Album: {d.album}")
     lines.append(f"Frågeformat: {mode}")

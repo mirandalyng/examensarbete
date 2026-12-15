@@ -1,3 +1,4 @@
+# --- Imports ---
 import os
 import uuid
 from datetime import datetime
@@ -6,10 +7,11 @@ from pathlib import Path
 import requests
 import streamlit as st
 
+# --- Configuration & Constants ---
 # Base URL for API
 API_URL = os.getenv("API_URL", "http://localhost:8000")
 
-# Bilderna ligger i mappen assets/ bredvid den här filen
+# Images are stored in the assets/ folder next to this file
 ASSETS = Path(__file__).parent / "assets"
 
 st.set_page_config(
@@ -19,9 +21,11 @@ st.set_page_config(
 )
 
 
+# --- API & Session Helpers ---
 # ---------- API ----------
 @st.cache_data(ttl=300)
 def load_filters():
+    """Fetches available filter options (decades, genres, track counts) from the API."""
     r = requests.get(f"{API_URL}/filter", timeout=30)
     r.raise_for_status()
     return r.json()
@@ -38,6 +42,7 @@ def fetch_tracks(count: int, decades: list[int], genres: list[str]) -> list[dict
 
 
 def fetch_followups(tracks: list[dict]) -> list[dict]:
+    """Requests AI-generated follow-up questions for the selected tracks."""
     r = requests.post(f"{API_URL}/generated_quiz", json=tracks, timeout=120)
     if not r.ok:
         st.error(f"{r.status_code}: {r.text}")
@@ -47,6 +52,7 @@ def fetch_followups(tracks: list[dict]) -> list[dict]:
 
 # save quiz
 def save_current_quiz(name, tracks, followups, decades, genres):
+    """Stores the active quiz configuration and questions in Streamlit session state."""
     saved = st.session_state.setdefault("saved_quizzes", [])
     saved.append(
         {
@@ -61,19 +67,21 @@ def save_current_quiz(name, tracks, followups, decades, genres):
     )
 
 
+# --- UI Components ---
 # ---------- UI-delar ----------
 
 
 def how_to_play():
+    """Renders an expandable instructions box explaining the quiz rules."""
     with st.expander("Så spelar ni", icon=":material/help:"):
         st.markdown("""
-            1. **Utse en quizledare.** Ledaren sköter appen, och bara ledaren får se skärmen.
-            2. **Alla andra** tar fram papper och penna eller mobilen.
-            3. **Lyssna.** Ledaren spelar låten.
-            4. **Skriv ner** låtens namn och artisten eller gruppen.
-            5. **Bonusfråga.** Ledaren läser frågan och svarsalternativen, och ni skriver ert svar.
-            6. **Rätta** efter sista låten. Ledaren läser upp facit.
-            7. **Spara quiz** för att återanvända det.   
+1. **Utse en quizledare.** Ledaren sköter appen, och bara ledaren får se skärmen.
+2. **Alla andra** tar fram papper och penna eller mobilen.
+3. **Lyssna.** Ledaren spelar låten.
+4. **Skriv ner** låtens namn och artisten eller gruppen.
+5. **Bonusfråga.** Ledaren läser frågan och svarsalternativen, och ni skriver ert svar.
+6. **Rätta** efter sista låten. Ledaren läser upp facit.
+7. **Spara quiz** för att återanvända det.   
 
             **Poäng:** 1 för rätt låt, 1 för rätt artist/grupp och 1 för rätt bonussvar.
             Flest poäng vinner!
@@ -81,10 +89,12 @@ def how_to_play():
 
 
 def logo():
+    """Displays the application logo in the Streamlit sidebar/header."""
     st.logo(str(ASSETS / "logo.png"), icon_image=str(ASSETS / "icon.png"), size="large")
 
 
 def header(path):
+    """Renders the full-width header banner image."""
     st.image(str(path), width="stretch")
 
 
@@ -107,17 +117,19 @@ def filter_form():
 
 
 def artists_str(track: dict) -> str:
+    """Formats a track's artist list into a comma-separated string."""
     artists = track.get("artist_list", "")
     return ", ".join(artists) if isinstance(artists, list) else str(artists)
 
 
 def question_card(i: int, track: dict, followup: dict):
+    """Renders a single quiz question card with Spotify player, bonus question, and answer key."""
     with st.container(border=False):
         st.subheader(f"Fråga {i}", anchor=False)
         st.markdown(":violet[**Vad heter låten och vem framför den?**]")
         st.iframe(track["spotify_url"], height=152)
 
-        # Följdfråga
+        # Follow-up question
         st.markdown(":violet[**Bonusfråga**]")
         st.markdown(f"**{followup['question']}**")
 
@@ -130,11 +142,13 @@ def question_card(i: int, track: dict, followup: dict):
         st.divider()
 
 
+# --- Dialogs ---
 # ---------- Save quiz ----------
 
 
 @st.dialog("Spara quiz")
 def save_dialog(tracks, followups, decades, genres):
+    """Modal dialog prompting the user to name and save the current quiz."""
     name = st.text_input("Namnge ditt quiz", placeholder="t.ex Fredagsquiz 80-tal", max_chars=60)
     if st.button("Spara", type="primary", icon=":material/bookmark:", width="stretch"):
         if not name.strip():
@@ -145,10 +159,12 @@ def save_dialog(tracks, followups, decades, genres):
         st.rerun()  # Closes down the dialog and updates the button
 
 
+# --- Main View & Entrypoint ---
 # ---------- Main ----------
 
 
 def display_quiz():
+    """Orchestrates the main quiz page layout, data fetching, and question rendering."""
     header(ASSETS / "header.png")
     logo()
     how_to_play()

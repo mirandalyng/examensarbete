@@ -1,3 +1,4 @@
+# --- Imports ---
 # https://www.w3schools.in/python/examples/language-detection
 from dataclasses import dataclass
 
@@ -9,12 +10,16 @@ from pydantic_evals.evaluators import (
 from backend.agent.deps import FollowUps, MusicData
 
 
+# --- Evaluation Input Models ---
 @dataclass
 class MusicAgentInput:
+    """Input wrapper passed into evaluation cases containing prompt and track metadata."""
+
     prompt: str
     client: MusicData
 
 
+# --- Evaluators ---
 # Dataclass for options for the followup questions.
 # Checks that if artist popularity and song popularity is over 90
 # Give 3 options if its NOT over.
@@ -65,11 +70,10 @@ class NoNames(Evaluator):
 
 
 # FallbackConsistent:
-# Kontrollerar att output.used_fallback är sant om och bara om output.source_title == "metadata",
-# så flaggan och källtypen aldrig motsäger varandra(läser output).
-# Källa angiven: Kontrollerar att när output.used_fallback är falskt så är output.source_title inte "metadata" och output.source_fact är inte tom, så ett icke-fallback-svar faktiskt har en källa och ett källfaktum(läser output).
-
-
+# Checks that output.used_fallback is True if and only if output.source_title == "metadata",
+# so the flag and source type never contradict each other (reads output).
+# Source specified: Checks that when output.used_fallback is False, output.source_title is not "metadata"
+# (Note: source_fact non-empty check is not yet implemented here).
 @dataclass
 class FallBack(Evaluator):
     """use_fallback is True if and only if source_title is metadata"""

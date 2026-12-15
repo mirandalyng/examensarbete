@@ -1,3 +1,4 @@
+# --- Imports ---
 import asyncio
 
 import logfire
@@ -10,9 +11,11 @@ from backend.agent.deps import FollowUps
 from backend.agent.eval_models import FallBack, MusicAgentInput, NoNames, OptionsRule
 from backend.agent.llm_judges import judges
 
+# --- Logging & Instrumentation ---
 logfire.configure()
 logfire.instrument_pydantic_ai()
 
+# --- Dataset & Evaluators ---
 # EVALUATORS
 dataset = Dataset(
     name="follow_ups_rules",
@@ -32,13 +35,17 @@ dataset = Dataset(
 )
 
 
+# --- Evaluation Runner ---
 async def run_agent(inp: MusicAgentInput) -> FollowUps:
+    """Builds the input message from case data and executes the music agent."""
     message = build_message(inp.client) + " " + inp.prompt
     result = await music_agent.run(message, deps=inp.client)
     return result.output
 
 
+# --- Entrypoint ---
 async def main():
+    """Runs the evaluation dataset sequentially and prints the summary report."""
     report = await dataset.evaluate(run_agent, max_concurrency=1)  # one case at a time, the free NVIDIA tier returns 429 otherwise.
     report.print()
 

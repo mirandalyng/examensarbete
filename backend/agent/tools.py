@@ -1,5 +1,7 @@
+# --- Imports ---
 import httpx
 
+# --- Configuration & Constants ---
 # Wikipedia's API address (English Wikipedia)
 WIKI_API = "https://en.wikipedia.org/w/api.php"
 
@@ -8,6 +10,7 @@ WIKI_API = "https://en.wikipedia.org/w/api.php"
 HEADERS = {"User-Agent": "music-quiz-examensarbete/1.0 (lyngmiranda@gmail.com)"}
 
 
+# --- Agent Tools ---
 async def search_wikipedia(query: str) -> str:
     """Search Wikipedia and return the text of the best matching article.
     Use it to find facts about an artist or a song. Include both names for
@@ -63,7 +66,7 @@ async def search_wikipedia(query: str) -> str:
         pages = page.json()["query"]["pages"]
         text = next(iter(pages.values())).get("extract", "")
 
-        # STEP 4: Return the title and the first 6000 characters.
+        # STEP 4: Return the title and the first 8000 characters.
         # We cut the text so the model doesn't receive a huge article
         # (long text is slow and costs more).
         return f"{title}\n\n{text[:8000]}"

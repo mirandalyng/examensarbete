@@ -1,11 +1,15 @@
+# --- Imports ---
 from pydantic_evals.evaluators import LLMJudge
 
 from backend.agent.model import nvidia_model
 
+# --- Judge Model Configuration ---
 # Model used as the LLM Judge
 model = nvidia_model("thinkingmachines/inkling-2-small")
 
+# --- LLM Judge Evaluators ---
 judges = [
+    # Factuality & source grounding check
     LLMJudge(
         rubric=(
             "The question and the correct answer must follow from source_fact. FAIL if the question or answer contains information that is not supported by source_fact, "
@@ -16,11 +20,15 @@ judges = [
         include_input=True,
         assertion={"evaluation_name": "grounded", "include_reason": True},
     ),
+    # Tone & sensitive topic filter
     LLMJudge(
         rubric=("The question must have a light and playful tone. FAIL if it is about illness, mental health issues, abuse, legal problems or other painful or private matters. PASS otherwise."), model=model, include_input=True, assertion={"evaluation_name": "light_tone", "include_reason": True}
     ),
+    # Wikipedia article entity match verification
     LLMJudge(rubric=("source_title is about the right artist or song. Not a similar name or namesake. This is for the wikipedia data"), model=model, include_input=True, assertion={"evaluation_name": "right_article", "include_reason": True}),
+    # Multiple-choice distractor quality check
     LLMJudge(rubric=("When options are provided, incorrect options must be plausible yet clearly wrong, and none of them may also be correct."), model=model, include_input=True, assertion={"evaluation_name": "distractors", "include_reason": True}),
+    # Swedish output language verification
     LLMJudge(
         rubric=(
             "Only judge question, options and correct_answer. Ignore source_title and source_fact, "
