@@ -49,7 +49,7 @@ The user picks filters (decade, genre and number of songs) and the app creates a
 - **Reproducible randomisation:** tracks are drawn from the filtered pool with a seeded shuffle.
 - **AI-generated follow-up questions:** each track gets a bonus question (album, genre or trivia about the song or artist from Wikipedia).
 - **Answer key:** every quiz comes with a facit.
-- **Saved quizzes:** name your quiz and reuse it whenever you like.
+- **Saved quizzes:** name your quiz and reuse it during the same session.
 - **Batch data pipeline:** raw data is ingested with dlt and transformed with dbt into a clean quiz mart.
 - **LLMOps:** observability, prompt versioning and evaluation (rule-based evaluators and an LLM judge) in Logfire.
 
@@ -385,6 +385,8 @@ uv run python -m backend.agent.evals
 
 - **Spotify player for local demo only:** the song is played through Spotify's embed player. Spotify's Developer Policy (section III.2) does not allow games or trivia quizzes built on the Spotify Platform, so the app is only run locally for demonstration and is not deployed publicly. A public version would need another audio source.
 - **Release years from re-releases:** for some tracks the dataset only contains a later release, so `release_year` can be later than the original (e.g. *Rio*: 1989 in the data, released 1982). The agent is therefore not allowed to ask about the release year from the metadata.
+
+- **Saved quizzes** quizzes are stored in session state only and are lost when the page is reloaded or the app restarts.
 
  
 **Design decisions**
