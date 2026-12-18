@@ -83,8 +83,8 @@ def how_to_play():
 6. **Rätta** efter sista låten. Ledaren läser upp facit.
 7. **Spara quiz** för att återanvända det.   
 
-            **Poäng:** 1 för rätt låt, 1 för rätt artist/grupp och 1 för rätt bonussvar.
-            Flest poäng vinner!
+Poäng: 1 för rätt låt, 1 för rätt artist/grupp och 1 för rätt bonussvar.
+Flest poäng vinner!
         """)
 
 
