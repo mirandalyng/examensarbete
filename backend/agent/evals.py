@@ -16,7 +16,6 @@ logfire.configure()
 logfire.instrument_pydantic_ai()
 
 # --- Dataset & Evaluators ---
-# EVALUATORS
 dataset = Dataset(
     name="follow_ups_rules",
     # cases is imported from cases.py

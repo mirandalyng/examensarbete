@@ -16,7 +16,7 @@
 - Hugging face - sentence transformer - https://huggingface.co/models?library=sentence-transformers
 
 ## Data
-- Kaggle (yamaerenay): Spotify Dataset 1921–2020, 600k+ Tracks (tracks.csv, artists.csv). https://www.kaggle.com/datasets/yamaerenay/spotify-dataset-19212020-600k-tracks (verify)
+- Kaggle (yamaerenay): Spotify Dataset 1921–2020, 600k+ Tracks (tracks.csv, artists.csv). https://www.kaggle.com/datasets/yamaerenay/spotify-dataset-19212020-600k-tracks
 - Kaggle (maharshipandya): Spotify Tracks Dataset (dataset.csv, for album names). https://www.kaggle.com/datasets/maharshipandya/-spotify-tracks-dataset
 - Wikipedia (facts for follow-up questions), via MediaWiki Action API. https://www.mediawiki.org/wiki/API:Main_page
 
@@ -41,9 +41,9 @@ https://docs.getdbt.com/docs/local/connect-data-platform/duckdb-setup?version=2
 - Repository: docs/daily_log.md, docs/prompt_check.md, docs/descriptions.md, docs/evals.md
 
 ## LLM usage
-- Assistence with:
+- Assistance with:
     - debugging
     - formatting code and comments
-    - genreating images for frontend (e.g header, logo)
+    - generating images for frontend (e.g header, logo)
 
 [Back to README ->](../README.md)

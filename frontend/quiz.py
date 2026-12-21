@@ -22,7 +22,6 @@ st.set_page_config(
 
 
 # --- API & Session Helpers ---
-# ---------- API ----------
 @st.cache_data(ttl=300)
 def load_filters():
     """Fetches available filter options (decades, genres, track counts) from the API."""
@@ -68,9 +67,6 @@ def save_current_quiz(name, tracks, followups, decades, genres):
 
 
 # --- UI Components ---
-# ---------- UI-delar ----------
-
-
 def how_to_play():
     """Renders an expandable instructions box explaining the quiz rules."""
     with st.expander("Så spelar ni", icon=":material/help:"):
@@ -83,8 +79,8 @@ def how_to_play():
 6. **Rätta** efter sista låten. Ledaren läser upp facit.
 7. **Spara quiz** för att återanvända det.   
 
-            **Poäng:** 1 för rätt låt, 1 för rätt artist/grupp och 1 för rätt bonussvar.
-            Flest poäng vinner!
+Poäng: 1 för rätt låt, 1 för rätt artist/grupp och 1 för rätt bonussvar.
+Flest poäng vinner!
         """)
 
 
@@ -143,9 +139,6 @@ def question_card(i: int, track: dict, followup: dict):
 
 
 # --- Dialogs ---
-# ---------- Save quiz ----------
-
-
 @st.dialog("Spara quiz")
 def save_dialog(tracks, followups, decades, genres):
     """Modal dialog prompting the user to name and save the current quiz."""
@@ -160,9 +153,6 @@ def save_dialog(tracks, followups, decades, genres):
 
 
 # --- Main View & Entrypoint ---
-# ---------- Main ----------
-
-
 def display_quiz():
     """Orchestrates the main quiz page layout, data fetching, and question rendering."""
     header(ASSETS / "header.png")

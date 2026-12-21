@@ -3,7 +3,6 @@ import pandas as pd
 
 
 # --- Decade Filtering ---
-# DECADES
 def get_decades(df: pd.DataFrame) -> list[int]:
     """Returns all unique decades present in the dataset, sorted ascending (for selectbox/multiselect)."""
     return sorted(df["decade"].dropna().astype(int).unique().tolist())

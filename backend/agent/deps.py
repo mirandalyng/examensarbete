@@ -3,7 +3,7 @@ from pydantic import BaseModel, model_validator
 
 
 # --- Input Data Models ---
-# The structured data that the agent recives
+# The structured data that the agent receives
 class MusicData(BaseModel):
     """Input schema representing normalized Spotify track and artist metadata."""
 
@@ -12,8 +12,6 @@ class MusicData(BaseModel):
     title_normalized: str  # search + validation
     primary_artist: str  # for search
     artist_list: list[str]  # validator
-    # artist_id: str
-    # artist_names: str
     genres: list[str]
     release_year: int
     decade: int
