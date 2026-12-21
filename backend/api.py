@@ -1,8 +1,9 @@
 # --- Imports ---
 import asyncio
 
+import logfire
 from agent.agent import build_message, music_agent
-from agent.deps import MusicData
+from agent.deps import FollowUps, MusicData
 from fastapi import FastAPI, HTTPException, Query
 from utils.filter_decades import get_decades
 from utils.filter_genres import get_genres
@@ -11,8 +12,6 @@ from utils.num_tracks import num_of_tracks
 import duckdb
 
 # --- Database & Constants ---
-# load lancedb database
-# df = pd.read_parquet("../data/serving/mart.parquet")
 
 with duckdb.connect("../duckdb/warehouse.duckdb") as conn:
     df = conn.sql("select * from marts.quiz_tracks;").df()
@@ -26,7 +25,6 @@ app = FastAPI()
 
 
 # --- Filter Endpoints ---
-# Endpoint for filters (decades, genres, option for number of songs)
 @app.get("/filter")
 async def get_filters():
     """Returns available decade options, genres, and track count choices for quiz setup."""
@@ -38,7 +36,6 @@ async def get_filters():
 
 
 # --- Track Endpoints ---
-# Endpoint for tracks
 @app.get("/tracks", response_model=list[MusicData])
 async def get_tracks(
     count: int = Query(20, ge=10, le=30),  # default 20
@@ -55,12 +52,40 @@ async def get_tracks(
     return result.to_dict(orient="records")
 
 
+def fallback_question(track: MusicData) -> dict:
+    """Simple metadata question used when the agent fails for a track."""
+    if track.album and track.album != "Missing album":
+        followup = FollowUps(
+            question="Vilket album finns låten på?",
+            options=None,
+            correct_answer=track.album,
+            source_title="metadata",
+            source_fact=f"album: {track.album}",
+            used_fallback=True,
+        )
+    else:
+        decade = f"{track.decade}-talet"
+        followup = FollowUps(
+            question="Under vilket årtionde släpptes låten?",
+            options=None,
+            correct_answer=decade,
+            source_title="metadata",
+            source_fact=f"decade: {track.decade}",
+            used_fallback=True,
+        )
+    return followup.model_dump()
+
+
 @app.post("/generated_quiz")
 async def generate_quiz(tracks: list[MusicData]):
     """Generates AI follow-up trivia questions concurrently for all provided tracks."""
 
     async def generate_one_track(track: MusicData):
-        result = await music_agent.run(build_message(track), deps=track)
-        return result.output.model_dump()
+        try:
+            result = await music_agent.run(build_message(track), deps=track)
+            return result.output.model_dump()
+        except Exception:
+            logfire.exception("Agent failed for {track}, using fallback", track=track.track_name)
+            return fallback_question(track)
 
     return await asyncio.gather(*(generate_one_track(t) for t in tracks))
