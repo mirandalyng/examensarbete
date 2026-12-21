@@ -69,11 +69,10 @@ class NoNames(Evaluator):
         return True
 
 
-# FallbackConsistent:
+# Fallback:
 # Checks that output.used_fallback is True if and only if output.source_title == "metadata",
 # so the flag and source type never contradict each other (reads output).
 # Source specified: Checks that when output.used_fallback is False, output.source_title is not "metadata"
-# (Note: source_fact non-empty check is not yet implemented here).
 @dataclass
 class FallBack(Evaluator):
     """use_fallback is True if and only if source_title is metadata"""

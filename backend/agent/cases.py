@@ -11,7 +11,6 @@ prompt = ""
 cases = [
     # High popularity (> 90): expects 0 options
     Case(
-        # Case for 0 options
         name="famous_song_no_options",
         inputs=MusicAgentInput(
             prompt=prompt,
@@ -32,7 +31,6 @@ cases = [
     ),
     # Standard popularity (<= 90): expects 3 options
     Case(
-        # Case for 3 options
         name="three_options_song",
         inputs=MusicAgentInput(
             prompt=prompt,

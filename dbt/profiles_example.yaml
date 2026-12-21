@@ -1,4 +1,3 @@
-# example
 musicquiz:
   target: dev
   outputs:

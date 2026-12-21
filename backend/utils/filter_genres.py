@@ -28,7 +28,7 @@ def filter_by_genre(df: pd.DataFrame, genres: str | list[str]) -> pd.DataFrame:
     if len(genres) == 0:
         return df
 
-    # Build a set of the wanted genres, normalized:
+    # Build a set of the wanted genres:
     # A set is used because "x in set" is much faster than "x in list"
     wanted = {g for g in genres}
 
@@ -37,7 +37,7 @@ def filter_by_genre(df: pd.DataFrame, genres: str | list[str]) -> pd.DataFrame:
     # e.g. ["hip hop", "funk"], so we check every row separately with apply().
     mask = df["genres"].apply(
         # For a row's genre list, return True if ANY of its genres
-        # (normalized the same way) is in the wanted set.
+        # is in the wanted set.
         # This makes the filter an OR: a track matches if it has at least
         # one of the selected genres.
         lambda row: (

@@ -130,8 +130,3 @@ qualify row_number() over (
     partition by title_normalized, artist_names
     order by release_year asc, track_popularity desc
 ) = 1
-
--- total rows 126605
--- 66127 (27/11)
-
-

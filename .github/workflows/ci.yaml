@@ -50,8 +50,8 @@ jobs:
         needs: evals-tests
         steps:
             - uses: actions/checkout@v7
-            # needs to create an emtpy file to be able to test that the images are build
-            # else error will accure
+            # needs to create an empty file to be able to test that the images are built
+            # else error will accrue
             # because the duckdb is not pushed 
             - name: Create empty files for build
               run: mkdir -p duckdb && touch duckdb/warehouse.duckdb .env

@@ -4,7 +4,6 @@ from pydantic_evals.evaluators import LLMJudge
 from backend.agent.model import nvidia_model
 
 # --- Judge Model Configuration ---
-# Model used as the LLM Judge
 model = nvidia_model("thinkingmachines/inkling-2-small")
 
 # --- LLM Judge Evaluators ---
